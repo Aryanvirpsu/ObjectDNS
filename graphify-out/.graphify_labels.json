@@ -1,14 +1,1 @@
-{
-  "0": "Signed Manifest",
-  "1": "ObjectDNS Technical White Paper v0.1",
-  "2": "ObjectDNS Mindmap and Next Tasks",
-  "3": "core.py",
-  "4": "Week 1 Protocol, Trust Model and Limitations",
-  "5": "ObjectDNS README",
-  "6": "Continuity",
-  "7": "objectdns",
-  "8": "Cli",
-  "9": "Client",
-  "10": "Implementation Roadmap (weeks 1-12)",
-  "11": "Weeks 3-4: Adapter interface, S3/MinIO, Azure, MIGRATE, policy checks"
-}
+{"0": "Signing, History and Threats", "1": "Whitepaper Prior Art", "2": "Continuity Tests", "3": "CLI Tests", "4": "Client and Resolver Access", "5": "CLI Commands and Verdicts", "6": "Roadmap", "7": "Transitions and Next Tasks", "8": "Retirement and Exit Codes", "9": "Consumer Policy and Verification", "10": "Registry", "11": "Identity and Aliases", "12": "Package Init", "13": "Project Config"}
