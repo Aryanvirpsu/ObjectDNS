@@ -75,12 +75,71 @@ class Continuity(unittest.TestCase):
 
 
 class Cli(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.dir = Path(temp.name)
+
+    def run_cli(self, *argv):
+        out = io.StringIO()
+        base = ["--db", str(self.dir / "registry.db"), "--key", str(self.dir / "authority.key")]
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+            code = main(base + list(argv))
+        return code, out.getvalue()
+
+    def verify(self, ref=ALIAS, *extra):
+        return self.run_cli("verify", ref, "--checkpoint", str(self.dir / "checkpoint.json"), *extra)
+
+    def register(self, alias=ALIAS, name="data.json"):
+        file = self.dir / name
+        file.write_text('{"balance":5000}')
+        self.run_cli("init")
+        return file, json.loads(self.run_cli("register", alias, str(file))[1])["manifest"]["id"]
+
+    def test_resolve_shows_the_latest_binding(self):
+        file, oid = self.register()
+        code, out = self.run_cli("resolve", ALIAS)
+        self.assertEqual((code, json.loads(out)["id"]), (0, oid))
+        self.assertEqual(self.run_cli("resolve", "obj://demo/nothing")[0], 1)
+
+    def test_verify_verdicts(self):
+        file, oid = self.register()
+        for ref in (ALIAS, oid):
+            code, out = self.verify(ref)
+            self.assertEqual(code, 0, out)
+            self.assertIn("VERIFIED", out)
+        file.write_text('{"balance":0}')
+        self.assertEqual(self.verify()[0], 1)
+        file.unlink()
+        self.assertIn("INDETERMINATE", self.verify()[1])
+        self.assertEqual(self.verify("obj://demo/nothing")[0], 2)
+
+    def test_verify_rejects_a_foreign_signature(self):
+        self.register()
+        key = Ed25519PrivateKey.generate().public_key()
+        (self.dir / "authority.key.pub").write_bytes(
+            key.public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw))
+        code, out = self.verify()
+        self.assertEqual(code, 1, out)
+        self.assertIn("signature", out)
+
+    def test_verify_rejects_a_reassigned_alias(self):
+        self.register()
+        self.assertEqual(self.verify()[0], 0)
+        (self.dir / "registry.db").unlink()
+        self.run_cli("register", ALIAS, str(self.dir / "data.json"))  # same name, new identity
+        code, out = self.verify()
+        self.assertEqual(code, 1, out)
+
+    def test_failed_verify_pins_nothing(self):
+        file, _ = self.register()
+        file.write_text('{"balance":0}')
+        self.assertEqual(self.verify()[0], 1)
+        self.assertFalse((self.dir / "checkpoint.json").exists())
+
     def test_init_never_overwrites_a_key(self):
-        with tempfile.TemporaryDirectory() as temp:
-            argv = ["--key", str(Path(temp) / "authority.key"), "init"]
-            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-                self.assertEqual(main(argv), 0)
-                self.assertEqual(main(argv), 1)
+        self.assertEqual(self.run_cli("init")[0], 0)
+        self.assertEqual(self.run_cli("init")[0], 1)
 
 
 if __name__ == "__main__":

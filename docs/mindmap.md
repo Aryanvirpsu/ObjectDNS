@@ -15,6 +15,7 @@ mindmap
       Loopback resolver
       Verifying client
       CLI init serve register relocate update
+      CLI resolve and verify
       Local files only
     Weeks 3-4
       Adapter interface
@@ -36,8 +37,8 @@ mindmap
 
 Closing gaps against weeks 1-2 and the whitepaper's demo:
 
-- [ ] `objectdns resolve` and `objectdns verify` commands (in the whitepaper demo, not built)
-- [ ] `RETIRE` and `RESTORE` transitions; `VERIFIED / REJECTED / INDETERMINATE / RETIRED` results
+- [x] `objectdns resolve` and `objectdns verify` commands
+- [ ] `RETIRE` and `RESTORE` transitions and the `RETIRED` result (the other three verdicts are CLI only)
 - [ ] Resolve by permanent ID without needing the alias; an `objectdns.open()` convenience call
 - [ ] Canonical JSON per RFC 8785, so a second SDK can verify signatures
 

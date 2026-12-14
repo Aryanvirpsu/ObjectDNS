@@ -24,11 +24,15 @@ class Registry:
    if kind not in ('REGISTER','RELOCATE','UPDATE'): raise ValueError('unsupported transition')
    m=dict(protocol='objectdns/0.1',id=prev['manifest']['id'] if prev else 'obj:'+str(uuid.uuid4()),alias=prev['manifest']['alias'] if prev else alias,generation=len(h)+1,transition=kind,location=str(path),sha256=digest(data),previous=digest(canonical(prev)) if prev else None)
    r=sign(key,m); self.db.execute('insert into records values(?,?,?,?)',(m['id'],m['generation'],m['alias'],json.dumps(r))); return r
+def fetch_history(url,ref):
+ with urllib.request.urlopen(url.rstrip('/')+'/resolve?'+urllib.parse.urlencode({'ref':ref}),timeout=5) as response: return json.load(response)
 class Client:
  def __init__(self,url,public_key,checkpoint):
   self.url=url; self.pub=Ed25519PublicKey.from_public_bytes(Path(public_key).read_bytes()); self.checkpoint=Path(checkpoint)
+ def history(self,ref):
+  return fetch_history(self.url,ref)
  def open(self,ref,*,expected_id,schema=None):
-  with urllib.request.urlopen(self.url+'/resolve?'+urllib.parse.urlencode({'ref':ref}),timeout=5) as response: h=json.load(response)
+  h=self.history(ref)
   if not h: raise ValueError('unknown resource')
   prev=None
   for i,r in enumerate(h,1):

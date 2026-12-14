@@ -47,4 +47,25 @@ with client.open("obj://demo/customers", expected_id="obj:PASTE-ID-HERE",
 | Changed the content on purpose | `objectdns update obj://demo/customers PATH` | reads the new content |
 | Nothing, but the file changed | | `ValueError: resource integrity failed` |
 
+## Check a resource from the command line
+
+    objectdns resolve obj://demo/customers
+    objectdns verify obj://demo/customers
+
+`resolve` shows where the name currently points and checks nothing. `verify` checks signatures,
+history, rollback and file contents, then prints one of:
+
+| Verdict | Exit code | Meaning |
+|---|---|---|
+| `VERIFIED` | 0 | safe to use |
+| `REJECTED` | 1 | the evidence is bad: wrong content, signature, identity or history |
+| `INDETERMINATE` | 2 | could not check: missing file, unknown name, resolver unreachable |
+
+Exit code 2 is also used when `verify` cannot run at all (for example, no public key).
+
+Both read `registry.db` directly; add `--url http://127.0.0.1:7878` to ask a running resolver.
+The first successful `verify` of a name remembers its ID in `checkpoint.json` and rejects a later
+change of identity. To require a known ID from the start, pass `--id obj:...`. Add
+`--schema FILE` to check the content's JSON shape.
+
 Never share or commit `authority.key`.

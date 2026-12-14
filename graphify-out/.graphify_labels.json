@@ -1,1 +1,16 @@
-{"0": "CLI and Package", "1": "Whitepaper Design and Prior Art", "2": "Roadmap and Next Tasks", "3": "Signing and Registry Core", "4": "Client Verification and Threats", "5": "Identity and Aliases", "6": "Continuity Tests", "7": "Project Config"}
+{
+  "0": "Client",
+  "1": "ObjectDNS Technical White Paper v0.1",
+  "2": "ObjectDNS Mindmap and Next Tasks",
+  "3": "core.py",
+  "4": "Week 1 Protocol, Trust Model and Limitations",
+  "5": "ObjectDNS README",
+  "6": "Continuity",
+  "7": "objectdns",
+  "8": "Cli",
+  "9": "cli.py",
+  "10": "Registry",
+  "11": "Weeks 3-4: Adapter interface, S3/MinIO, Azure, MIGRATE, policy checks",
+  "12": "serve",
+  "13": "resolve"
+}
