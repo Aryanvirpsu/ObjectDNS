@@ -45,6 +45,8 @@ with client.open("obj://demo/customers", expected_id="obj:PASTE-ID-HERE",
 |---|---|---|
 | Moved the file | `objectdns relocate obj://demo/customers NEW_PATH` | reads it from the new path |
 | Changed the content on purpose | `objectdns update obj://demo/customers PATH` | reads the new content |
+| Withdrew the resource | `objectdns retire obj://demo/customers` | `Retired` error |
+| Brought it back | `objectdns restore obj://demo/customers PATH` | reads it again, same ID |
 | Nothing, but the file changed | | `ValueError: resource integrity failed` |
 
 ## Check a resource from the command line
@@ -60,6 +62,7 @@ history, rollback and file contents, then prints one of:
 | `VERIFIED` | 0 | safe to use |
 | `REJECTED` | 1 | the evidence is bad: wrong content, signature, identity or history |
 | `INDETERMINATE` | 2 | could not check: missing file, unknown name, resolver unreachable |
+| `RETIRED` | 3 | the authority signed it as withdrawn; there is nothing to open |
 
 Exit code 2 is also used when `verify` cannot run at all (for example, no public key).
 

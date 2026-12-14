@@ -10,7 +10,7 @@ import jsonschema
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-from objectdns import Client, Registry, serve
+from objectdns import Client, Registry, Retired, serve
 from objectdns.cli import main
 
 ALIAS = "obj://demo/customers"
@@ -63,6 +63,33 @@ class Continuity(unittest.TestCase):
     def test_rollback_is_rejected(self):
         self.registry.publish(self.key, ALIAS, self.file, "UPDATE")
         self.read()
+        self.registry.db.execute("delete from records where generation>1")
+        self.registry.db.commit()
+        with self.assertRaisesRegex(ValueError, "rollback"):
+            self.read()
+
+    def test_retire_then_restore(self):
+        self.registry.publish(self.key, ALIAS, kind="RETIRE")
+        with self.assertRaises(Retired):
+            self.read()
+        self.file.write_text('{"balance":7000}')
+        self.registry.publish(self.key, ALIAS, self.file, "RESTORE")
+        self.assertEqual(self.read(), {"balance": 7000})
+
+    def test_only_restore_follows_retire(self):
+        with self.assertRaisesRegex(ValueError, "retired resource"):
+            self.registry.publish(self.key, ALIAS, self.file, "RESTORE")
+        self.registry.publish(self.key, ALIAS, kind="RETIRE")
+        for kind, path in (("UPDATE", self.file), ("RELOCATE", self.file), ("RETIRE", None)):
+            with self.assertRaisesRegex(ValueError, "only restore"):
+                self.registry.publish(self.key, ALIAS, path, kind)
+        with self.assertRaises(ValueError):  # a retired name is never handed out again
+            self.registry.publish(self.key, ALIAS, self.file)
+
+    def test_dropping_a_retirement_is_a_rollback(self):
+        self.registry.publish(self.key, ALIAS, kind="RETIRE")
+        with self.assertRaises(Retired):
+            self.read()
         self.registry.db.execute("delete from records where generation>1")
         self.registry.db.commit()
         with self.assertRaisesRegex(ValueError, "rollback"):
@@ -130,6 +157,19 @@ class Cli(unittest.TestCase):
         self.run_cli("register", ALIAS, str(self.dir / "data.json"))  # same name, new identity
         code, out = self.verify()
         self.assertEqual(code, 1, out)
+
+    def test_retire_and_restore_commands(self):
+        file, oid = self.register()
+        self.assertEqual(self.run_cli("retire", ALIAS)[0], 0)
+        file.unlink()  # a retired resource needs no file
+        code, out = self.verify()
+        self.assertEqual(code, 3, out)
+        self.assertIn("RETIRED", out)
+        file.write_text('{"balance":1}')
+        self.assertEqual(self.run_cli("restore", ALIAS, str(file))[0], 0)
+        code, out = self.verify()
+        self.assertEqual(code, 0, out)
+        self.assertIn(f"id={oid} generation=3", out)
 
     def test_failed_verify_pins_nothing(self):
         file, _ = self.register()

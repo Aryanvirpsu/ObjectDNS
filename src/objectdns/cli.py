@@ -8,7 +8,7 @@ from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-from .core import Client, Registry, fetch_history, serve
+from .core import Client, Registry, Retired, fetch_history, serve
 
 
 def init(key_path):
@@ -59,7 +59,7 @@ def resolve(args):
 
 
 def verify(args):
-    """Exit 0 VERIFIED, 1 REJECTED (evidence is bad), 2 INDETERMINATE (evidence unavailable)."""
+    """Exit 0 VERIFIED, 1 REJECTED (bad evidence), 2 INDETERMINATE (no evidence), 3 RETIRED."""
     client = make_client(args)  # a missing public key is a usage error, not a verdict
     schema = None
     if args.schema:
@@ -82,7 +82,11 @@ def verify(args):
                 print(f"INDETERMINATE {args.ref}: unknown resource")
                 return 2
             expected_id, first_use = history[0]["manifest"]["id"], True
-        client.open(args.ref, expected_id=expected_id, schema=schema).close()
+        verdict, code = "VERIFIED", 0
+        try:
+            client.open(args.ref, expected_id=expected_id, schema=schema).close()
+        except Retired:  # the history checked out; there is just nothing to open
+            verdict, code = "RETIRED", 3
     except OSError as error:
         print(f"INDETERMINATE {args.ref}: {error}")
         return 2
@@ -100,13 +104,13 @@ def verify(args):
         return 1
 
     pins = json.loads(client.checkpoint.read_text())
-    print(f"VERIFIED {args.ref} id={expected_id} generation={pins[expected_id]['generation']}")
-    if first_use:  # trust on first use; only a successful check creates the pin
+    print(f"{verdict} {args.ref} id={expected_id} generation={pins[expected_id]['generation']}")
+    if first_use:  # trust on first use; only verified history creates the pin
         pins[pin] = expected_id
         client.checkpoint.write_text(json.dumps(pins))
         print(f"first use: pinned this id in {args.checkpoint}; pass --id to require a known one",
               file=sys.stderr)
-    return 0
+    return code
 
 
 def main(argv=None):
@@ -118,10 +122,15 @@ def main(argv=None):
     sub.add_parser("serve", help="run the loopback resolver").add_argument("--port", type=int, default=7878)
     for cmd, text in (("register", "bind a new alias to a file"),
                       ("relocate", "same bytes, new path"),
-                      ("update", "authorized content change")):
+                      ("update", "authorized content change"),
+                      ("restore", "bring a retired alias back"),
+                      ("retire", "withdraw an alias; verify reports RETIRED")):
         command = sub.add_parser(cmd, help=text)
         command.add_argument("alias")
-        command.add_argument("path")
+        if cmd == "retire":
+            command.set_defaults(path=None)
+        else:
+            command.add_argument("path")
     for cmd, text in (("resolve", "show the current binding (unverified)"),
                       ("verify", "check signatures, history and file contents")):
         command = sub.add_parser(cmd, help=text)

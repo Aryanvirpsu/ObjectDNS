@@ -51,28 +51,15 @@
   },
   "nodes": [
     {
-      "id": "src_objectdns_core_client",
-      "label": "Client",
+      "id": "src_objectdns_core_retired",
+      "label": "Retired",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
-      "community": 0,
-      "community_name": "Client",
+      "community": 3,
+      "community_name": "core.py",
       "file_type": "code",
-      "norm_label": "client",
-      "source_file": "src/objectdns/core.py",
-      "source_location": "L29"
-    },
-    {
-      "id": "src_objectdns_core_registry",
-      "label": "Registry",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 10,
-      "community_name": "Registry",
-      "file_type": "code",
-      "norm_label": "registry",
+      "norm_label": "retired",
       "source_file": "src/objectdns/core.py",
       "source_location": "L12"
     },
@@ -100,7 +87,7 @@
       "file_type": "code",
       "norm_label": "cli",
       "source_file": "tests/test_continuity.py",
-      "source_location": "L77"
+      "source_location": "L104"
     },
     {
       "id": "src_objectdns_cli_localclient",
@@ -109,131 +96,37 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 9,
-      "community_name": "cli.py",
+      "community_name": "Client",
       "file_type": "code",
       "norm_label": "localclient",
       "source_file": "src/objectdns/cli.py",
       "source_location": "L34"
     },
     {
-      "id": "src_objectdns_core_client_init",
-      "label": ".__init__()",
+      "id": "src_objectdns_core_client",
+      "label": "Client",
       "_callable": true,
+      "_callable_class": true,
       "_origin": "ast",
-      "community": 0,
+      "community": 9,
       "community_name": "Client",
       "file_type": "code",
-      "norm_label": ".__init__()",
+      "norm_label": "client",
       "source_file": "src/objectdns/core.py",
-      "source_location": "L30"
+      "source_location": "L37"
     },
     {
-      "id": "tests_test_continuity_continuity_setup",
-      "label": ".setUp()",
+      "id": "src_objectdns_core_registry",
+      "label": "Registry",
       "_callable": true,
+      "_callable_class": true,
       "_origin": "ast",
-      "community": 0,
+      "community": 9,
       "community_name": "Client",
       "file_type": "code",
-      "norm_label": ".setup()",
-      "source_file": "tests/test_continuity.py",
-      "source_location": "L21"
-    },
-    {
-      "id": "examples_demo_run",
-      "label": "run()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 10,
-      "community_name": "Registry",
-      "file_type": "code",
-      "norm_label": "run()",
-      "source_file": "examples/demo.py",
-      "source_location": "L5"
-    },
-    {
-      "id": "src_objectdns_core_registry_history",
-      "label": ".history()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 10,
-      "community_name": "Registry",
-      "file_type": "code",
-      "norm_label": ".history()",
+      "norm_label": "registry",
       "source_file": "src/objectdns/core.py",
-      "source_location": "L15"
-    },
-    {
-      "id": "src_objectdns_core_registry_init",
-      "label": ".__init__()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 10,
-      "community_name": "Registry",
-      "file_type": "code",
-      "norm_label": ".__init__()",
-      "source_file": "src/objectdns/core.py",
-      "source_location": "L13"
-    },
-    {
-      "id": "src_objectdns_cli_main",
-      "label": "main()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "serve",
-      "file_type": "code",
-      "norm_label": "main()",
-      "source_file": "src/objectdns/cli.py",
-      "source_location": "L112"
-    },
-    {
-      "id": "src_objectdns_core_serve",
-      "label": "serve()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "serve",
-      "file_type": "code",
-      "norm_label": "serve()",
-      "source_file": "src/objectdns/core.py",
-      "source_location": "L53"
-    },
-    {
-      "id": "src_objectdns_cli_local_history",
-      "label": "local_history()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 13,
-      "community_name": "resolve",
-      "file_type": "code",
-      "norm_label": "local_history()",
-      "source_file": "src/objectdns/cli.py",
-      "source_location": "L24"
-    },
-    {
-      "id": "src_objectdns_cli_localclient_history",
-      "label": ".history()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 13,
-      "community_name": "resolve",
-      "file_type": "code",
-      "norm_label": ".history()",
-      "source_file": "src/objectdns/cli.py",
-      "source_location": "L41"
-    },
-    {
-      "id": "src_objectdns_cli_resolve",
-      "label": "resolve()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 13,
-      "community_name": "resolve",
-      "file_type": "code",
-      "norm_label": "resolve()",
-      "source_file": "src/objectdns/cli.py",
-      "source_location": "L52"
+      "source_location": "L16"
     },
     {
       "id": "src_objectdns_core_canonical",
@@ -257,7 +150,19 @@
       "file_type": "code",
       "norm_label": ".history()",
       "source_file": "src/objectdns/core.py",
-      "source_location": "L32"
+      "source_location": "L40"
+    },
+    {
+      "id": "src_objectdns_core_client_init",
+      "label": ".__init__()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "core.py",
+      "file_type": "code",
+      "norm_label": ".__init__()",
+      "source_file": "src/objectdns/core.py",
+      "source_location": "L38"
     },
     {
       "id": "src_objectdns_core_client_open",
@@ -269,7 +174,7 @@
       "file_type": "code",
       "norm_label": ".open()",
       "source_file": "src/objectdns/core.py",
-      "source_location": "L34"
+      "source_location": "L42"
     },
     {
       "id": "src_objectdns_core_digest",
@@ -293,7 +198,7 @@
       "file_type": "code",
       "norm_label": "fetch_history()",
       "source_file": "src/objectdns/core.py",
-      "source_location": "L27"
+      "source_location": "L35"
     },
     {
       "id": "src_objectdns_core_registry_publish",
@@ -305,7 +210,19 @@
       "file_type": "code",
       "norm_label": ".publish()",
       "source_file": "src/objectdns/core.py",
-      "source_location": "L17"
+      "source_location": "L21"
+    },
+    {
+      "id": "src_objectdns_core_retired_init",
+      "label": ".__init__()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "core.py",
+      "file_type": "code",
+      "norm_label": ".__init__()",
+      "source_file": "src/objectdns/core.py",
+      "source_location": "L14"
     },
     {
       "id": "src_objectdns_core_sign",
@@ -344,6 +261,30 @@
       "source_location": "L40"
     },
     {
+      "id": "tests_test_continuity_continuity_test_dropping_a_retirement_is_a_rollback",
+      "label": ".test_dropping_a_retirement_is_a_rollback()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "Continuity",
+      "file_type": "code",
+      "norm_label": ".test_dropping_a_retirement_is_a_rollback()",
+      "source_file": "tests/test_continuity.py",
+      "source_location": "L89"
+    },
+    {
+      "id": "tests_test_continuity_continuity_test_only_restore_follows_retire",
+      "label": ".test_only_restore_follows_retire()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "Continuity",
+      "file_type": "code",
+      "norm_label": ".test_only_restore_follows_retire()",
+      "source_file": "tests/test_continuity.py",
+      "source_location": "L79"
+    },
+    {
       "id": "tests_test_continuity_continuity_test_publish_by_id_keeps_the_alias",
       "label": ".test_publish_by_id_keeps_the_alias()",
       "_callable": true,
@@ -353,7 +294,7 @@
       "file_type": "code",
       "norm_label": ".test_publish_by_id_keeps_the_alias()",
       "source_file": "tests/test_continuity.py",
-      "source_location": "L71"
+      "source_location": "L98"
     },
     {
       "id": "tests_test_continuity_continuity_test_relocate_then_update",
@@ -366,6 +307,18 @@
       "norm_label": ".test_relocate_then_update()",
       "source_file": "tests/test_continuity.py",
       "source_location": "L43"
+    },
+    {
+      "id": "tests_test_continuity_continuity_test_retire_then_restore",
+      "label": ".test_retire_then_restore()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "Continuity",
+      "file_type": "code",
+      "norm_label": ".test_retire_then_restore()",
+      "source_file": "tests/test_continuity.py",
+      "source_location": "L71"
     },
     {
       "id": "tests_test_continuity_continuity_test_rollback_is_rejected",
@@ -413,7 +366,7 @@
       "file_type": "code",
       "norm_label": ".register()",
       "source_file": "tests/test_continuity.py",
-      "source_location": "L93"
+      "source_location": "L120"
     },
     {
       "id": "tests_test_continuity_cli_run_cli",
@@ -425,7 +378,7 @@
       "file_type": "code",
       "norm_label": ".run_cli()",
       "source_file": "tests/test_continuity.py",
-      "source_location": "L83"
+      "source_location": "L110"
     },
     {
       "id": "tests_test_continuity_cli_setup",
@@ -437,7 +390,7 @@
       "file_type": "code",
       "norm_label": ".setup()",
       "source_file": "tests/test_continuity.py",
-      "source_location": "L78"
+      "source_location": "L105"
     },
     {
       "id": "tests_test_continuity_cli_test_failed_verify_pins_nothing",
@@ -449,7 +402,7 @@
       "file_type": "code",
       "norm_label": ".test_failed_verify_pins_nothing()",
       "source_file": "tests/test_continuity.py",
-      "source_location": "L134"
+      "source_location": "L174"
     },
     {
       "id": "tests_test_continuity_cli_test_init_never_overwrites_a_key",
@@ -461,7 +414,7 @@
       "file_type": "code",
       "norm_label": ".test_init_never_overwrites_a_key()",
       "source_file": "tests/test_continuity.py",
-      "source_location": "L140"
+      "source_location": "L180"
     },
     {
       "id": "tests_test_continuity_cli_test_resolve_shows_the_latest_binding",
@@ -473,7 +426,19 @@
       "file_type": "code",
       "norm_label": ".test_resolve_shows_the_latest_binding()",
       "source_file": "tests/test_continuity.py",
-      "source_location": "L99"
+      "source_location": "L126"
+    },
+    {
+      "id": "tests_test_continuity_cli_test_retire_and_restore_commands",
+      "label": ".test_retire_and_restore_commands()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "Cli",
+      "file_type": "code",
+      "norm_label": ".test_retire_and_restore_commands()",
+      "source_file": "tests/test_continuity.py",
+      "source_location": "L161"
     },
     {
       "id": "tests_test_continuity_cli_test_verify_rejects_a_foreign_signature",
@@ -485,7 +450,7 @@
       "file_type": "code",
       "norm_label": ".test_verify_rejects_a_foreign_signature()",
       "source_file": "tests/test_continuity.py",
-      "source_location": "L117"
+      "source_location": "L144"
     },
     {
       "id": "tests_test_continuity_cli_test_verify_rejects_a_reassigned_alias",
@@ -497,7 +462,7 @@
       "file_type": "code",
       "norm_label": ".test_verify_rejects_a_reassigned_alias()",
       "source_file": "tests/test_continuity.py",
-      "source_location": "L126"
+      "source_location": "L153"
     },
     {
       "id": "tests_test_continuity_cli_test_verify_verdicts",
@@ -509,7 +474,7 @@
       "file_type": "code",
       "norm_label": ".test_verify_verdicts()",
       "source_file": "tests/test_continuity.py",
-      "source_location": "L105"
+      "source_location": "L132"
     },
     {
       "id": "tests_test_continuity_cli_verify",
@@ -521,7 +486,19 @@
       "file_type": "code",
       "norm_label": ".verify()",
       "source_file": "tests/test_continuity.py",
-      "source_location": "L90"
+      "source_location": "L117"
+    },
+    {
+      "id": "examples_demo_run",
+      "label": "run()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 9,
+      "community_name": "Client",
+      "file_type": "code",
+      "norm_label": "run()",
+      "source_file": "examples/demo.py",
+      "source_location": "L5"
     },
     {
       "id": "src_objectdns_cli_init",
@@ -529,11 +506,35 @@
       "_callable": true,
       "_origin": "ast",
       "community": 9,
-      "community_name": "cli.py",
+      "community_name": "Client",
       "file_type": "code",
       "norm_label": "init()",
       "source_file": "src/objectdns/cli.py",
       "source_location": "L14"
+    },
+    {
+      "id": "src_objectdns_cli_local_history",
+      "label": "local_history()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 9,
+      "community_name": "Client",
+      "file_type": "code",
+      "norm_label": "local_history()",
+      "source_file": "src/objectdns/cli.py",
+      "source_location": "L24"
+    },
+    {
+      "id": "src_objectdns_cli_localclient_history",
+      "label": ".history()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 9,
+      "community_name": "Client",
+      "file_type": "code",
+      "norm_label": ".history()",
+      "source_file": "src/objectdns/cli.py",
+      "source_location": "L41"
     },
     {
       "id": "src_objectdns_cli_localclient_init",
@@ -541,11 +542,23 @@
       "_callable": true,
       "_origin": "ast",
       "community": 9,
-      "community_name": "cli.py",
+      "community_name": "Client",
       "file_type": "code",
       "norm_label": ".__init__()",
       "source_file": "src/objectdns/cli.py",
       "source_location": "L37"
+    },
+    {
+      "id": "src_objectdns_cli_main",
+      "label": "main()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 9,
+      "community_name": "Client",
+      "file_type": "code",
+      "norm_label": "main()",
+      "source_file": "src/objectdns/cli.py",
+      "source_location": "L116"
     },
     {
       "id": "src_objectdns_cli_make_client",
@@ -553,11 +566,23 @@
       "_callable": true,
       "_origin": "ast",
       "community": 9,
-      "community_name": "cli.py",
+      "community_name": "Client",
       "file_type": "code",
       "norm_label": "make_client()",
       "source_file": "src/objectdns/cli.py",
       "source_location": "L45"
+    },
+    {
+      "id": "src_objectdns_cli_resolve",
+      "label": "resolve()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 9,
+      "community_name": "Client",
+      "file_type": "code",
+      "norm_label": "resolve()",
+      "source_file": "src/objectdns/cli.py",
+      "source_location": "L52"
     },
     {
       "id": "src_objectdns_cli_verify",
@@ -565,66 +590,70 @@
       "_callable": true,
       "_origin": "ast",
       "community": 9,
-      "community_name": "cli.py",
+      "community_name": "Client",
       "file_type": "code",
       "norm_label": "verify()",
       "source_file": "src/objectdns/cli.py",
       "source_location": "L61"
     },
     {
-      "id": "src_objectdns_init",
-      "label": "__init__.py",
+      "id": "src_objectdns_core_registry_history",
+      "label": ".history()",
+      "_callable": true,
       "_origin": "ast",
-      "community": 0,
+      "community": 9,
       "community_name": "Client",
       "file_type": "code",
-      "norm_label": "__init__.py",
-      "source_file": "src/objectdns/__init__.py",
-      "source_location": "L1"
+      "norm_label": ".history()",
+      "source_file": "src/objectdns/core.py",
+      "source_location": "L19"
     },
     {
-      "id": "tests_test_continuity",
-      "label": "test_continuity.py",
+      "id": "src_objectdns_core_registry_init",
+      "label": ".__init__()",
+      "_callable": true,
       "_origin": "ast",
-      "community": 0,
+      "community": 9,
       "community_name": "Client",
       "file_type": "code",
-      "norm_label": "test_continuity.py",
+      "norm_label": ".__init__()",
+      "source_file": "src/objectdns/core.py",
+      "source_location": "L17"
+    },
+    {
+      "id": "src_objectdns_core_serve",
+      "label": "serve()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 9,
+      "community_name": "Client",
+      "file_type": "code",
+      "norm_label": "serve()",
+      "source_file": "src/objectdns/core.py",
+      "source_location": "L69"
+    },
+    {
+      "id": "tests_test_continuity_continuity_setup",
+      "label": ".setUp()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 9,
+      "community_name": "Client",
+      "file_type": "code",
+      "norm_label": ".setup()",
       "source_file": "tests/test_continuity.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_objectdns_init_rationale_1",
-      "label": "ObjectDNS: persistent resource identity, verifiable continuity.",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "Client",
-      "file_type": "rationale",
-      "norm_label": "objectdns: persistent resource identity, verifiable continuity.",
-      "source_file": "src/objectdns/__init__.py",
-      "source_location": "L1"
+      "source_location": "L21"
     },
     {
       "id": "examples_demo",
       "label": "demo.py",
       "_origin": "ast",
-      "community": 10,
-      "community_name": "Registry",
+      "community": 3,
+      "community_name": "core.py",
       "file_type": "code",
       "norm_label": "demo.py",
       "source_file": "examples/demo.py",
       "source_location": "L1"
-    },
-    {
-      "id": "src_objectdns_cli_rationale_53",
-      "label": "Show the current binding. Deliberately checks nothing: that is verify's job.",
-      "_origin": "ast",
-      "community": 13,
-      "community_name": "resolve",
-      "file_type": "rationale",
-      "norm_label": "show the current binding. deliberately checks nothing: that is verify's job.",
-      "source_file": "src/objectdns/cli.py",
-      "source_location": "L53"
     },
     {
       "id": "src_objectdns_core",
@@ -636,6 +665,28 @@
       "norm_label": "core.py",
       "source_file": "src/objectdns/core.py",
       "source_location": "L1"
+    },
+    {
+      "id": "valueerror",
+      "label": "ValueError",
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "core.py",
+      "file_type": "code",
+      "norm_label": "valueerror",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "src_objectdns_core_rationale_13",
+      "label": "The signed history ends in RETIRE: verified, but there is nothing to open.",
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "core.py",
+      "file_type": "rationale",
+      "norm_label": "the signed history ends in retire: verified, but there is nothing to open.",
+      "source_file": "src/objectdns/core.py",
+      "source_location": "L13"
     },
     {
       "id": "pkg_objectdns",
@@ -656,10 +707,32 @@
       "label": "cli.py",
       "_origin": "ast",
       "community": 9,
-      "community_name": "cli.py",
+      "community_name": "Client",
       "file_type": "code",
       "norm_label": "cli.py",
       "source_file": "src/objectdns/cli.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_objectdns_init",
+      "label": "__init__.py",
+      "_origin": "ast",
+      "community": 9,
+      "community_name": "Client",
+      "file_type": "code",
+      "norm_label": "__init__.py",
+      "source_file": "src/objectdns/__init__.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "tests_test_continuity",
+      "label": "test_continuity.py",
+      "_origin": "ast",
+      "community": 9,
+      "community_name": "Client",
+      "file_type": "code",
+      "norm_label": "test_continuity.py",
+      "source_file": "tests/test_continuity.py",
       "source_location": "L1"
     },
     {
@@ -667,22 +740,167 @@
       "label": "Client that reads history straight from the registry file instead of a resolver.",
       "_origin": "ast",
       "community": 9,
-      "community_name": "cli.py",
+      "community_name": "Client",
       "file_type": "rationale",
       "norm_label": "client that reads history straight from the registry file instead of a resolver.",
       "source_file": "src/objectdns/cli.py",
       "source_location": "L35"
     },
     {
-      "id": "src_objectdns_cli_rationale_62",
-      "label": "Exit 0 VERIFIED, 1 REJECTED (evidence is bad), 2 INDETERMINATE (evidence\u2026",
+      "id": "src_objectdns_cli_rationale_53",
+      "label": "Show the current binding. Deliberately checks nothing: that is verify's job.",
       "_origin": "ast",
       "community": 9,
-      "community_name": "cli.py",
+      "community_name": "Client",
       "file_type": "rationale",
-      "norm_label": "exit 0 verified, 1 rejected (evidence is bad), 2 indeterminate (evidence...",
+      "norm_label": "show the current binding. deliberately checks nothing: that is verify's job.",
+      "source_file": "src/objectdns/cli.py",
+      "source_location": "L53"
+    },
+    {
+      "id": "src_objectdns_cli_rationale_62",
+      "label": "Exit 0 VERIFIED, 1 REJECTED (bad evidence), 2 INDETERMINATE (no evidence), 3\u2026",
+      "_origin": "ast",
+      "community": 9,
+      "community_name": "Client",
+      "file_type": "rationale",
+      "norm_label": "exit 0 verified, 1 rejected (bad evidence), 2 indeterminate (no evidence), 3...",
       "source_file": "src/objectdns/cli.py",
       "source_location": "L62"
+    },
+    {
+      "id": "src_objectdns_init_rationale_1",
+      "label": "ObjectDNS: persistent resource identity, verifiable continuity.",
+      "_origin": "ast",
+      "community": 9,
+      "community_name": "Client",
+      "file_type": "rationale",
+      "norm_label": "objectdns: persistent resource identity, verifiable continuity.",
+      "source_file": "src/objectdns/__init__.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "docs_objectdns_technical_whitepaper_ed25519",
+      "label": "Ed25519 Signatures",
+      "_origin": "semantic",
+      "author": "Aryan Vir",
+      "captured_at": null,
+      "community": 0,
+      "community_name": "Signed Manifest",
+      "contributor": null,
+      "file_type": "concept",
+      "norm_label": "ed25519 signatures",
+      "source_file": "docs/ObjectDNS_Technical_Whitepaper.pdf",
+      "source_location": "p.4",
+      "source_url": null
+    },
+    {
+      "id": "docs_objectdns_technical_whitepaper_registry",
+      "label": "Registry",
+      "_origin": "semantic",
+      "author": "Aryan Vir",
+      "captured_at": null,
+      "community": 0,
+      "community_name": "Signed Manifest",
+      "contributor": null,
+      "file_type": "concept",
+      "norm_label": "registry",
+      "source_file": "docs/ObjectDNS_Technical_Whitepaper.pdf",
+      "source_location": "p.4",
+      "source_url": null
+    },
+    {
+      "id": "docs_objectdns_technical_whitepaper_resolver",
+      "label": "Resolver",
+      "_origin": "semantic",
+      "author": "Aryan Vir",
+      "captured_at": null,
+      "community": 0,
+      "community_name": "Signed Manifest",
+      "contributor": null,
+      "file_type": "concept",
+      "norm_label": "resolver",
+      "rationale": "Resolver status is advisory unless independently validated or explicitly trusted.",
+      "source_file": "docs/ObjectDNS_Technical_Whitepaper.pdf",
+      "source_location": "p.4",
+      "source_url": null
+    },
+    {
+      "id": "docs_objectdns_technical_whitepaper_rfc_8785",
+      "label": "RFC 8785 Canonical JSON",
+      "_origin": "semantic",
+      "author": "Aryan Vir",
+      "captured_at": null,
+      "community": 0,
+      "community_name": "Signed Manifest",
+      "contributor": null,
+      "file_type": "concept",
+      "norm_label": "rfc 8785 canonical json",
+      "source_file": "docs/ObjectDNS_Technical_Whitepaper.pdf",
+      "source_location": "p.4",
+      "source_url": null
+    },
+    {
+      "id": "docs_objectdns_technical_whitepaper_signed_manifest",
+      "label": "Signed Manifest",
+      "_origin": "semantic",
+      "author": "Aryan Vir",
+      "captured_at": null,
+      "community": 0,
+      "community_name": "Signed Manifest",
+      "contributor": null,
+      "file_type": "concept",
+      "norm_label": "signed manifest",
+      "rationale": "Proposed: deterministic serialization, established signatures, explicit trust anchors; wire format not finalized.",
+      "source_file": "docs/ObjectDNS_Technical_Whitepaper.pdf",
+      "source_location": "p.4",
+      "source_url": null
+    },
+    {
+      "id": "docs_objectdns_technical_whitepaper_the_update_framework",
+      "label": "The Update Framework (TUF)",
+      "_origin": "semantic",
+      "author": "Aryan Vir",
+      "captured_at": null,
+      "community": 0,
+      "community_name": "Signed Manifest",
+      "contributor": null,
+      "file_type": "concept",
+      "norm_label": "the update framework (tuf)",
+      "source_file": "docs/ObjectDNS_Technical_Whitepaper.pdf",
+      "source_location": "p.9",
+      "source_url": null
+    },
+    {
+      "id": "docs_objectdns_technical_whitepaper_verifier",
+      "label": "Verifier and Policy Engine",
+      "_origin": "semantic",
+      "author": "Aryan Vir",
+      "captured_at": null,
+      "community": 0,
+      "community_name": "Signed Manifest",
+      "contributor": null,
+      "file_type": "concept",
+      "norm_label": "verifier and policy engine",
+      "source_file": "docs/ObjectDNS_Technical_Whitepaper.pdf",
+      "source_location": "p.4",
+      "source_url": null
+    },
+    {
+      "id": "docs_objectdns_technical_whitepaper_consumer_pinned_policy",
+      "label": "Consumer-Pinned Policy",
+      "_origin": "semantic",
+      "author": "Aryan Vir",
+      "captured_at": null,
+      "community": 0,
+      "community_name": "Signed Manifest",
+      "contributor": null,
+      "file_type": "rationale",
+      "norm_label": "consumer-pinned policy",
+      "rationale": "The resource authority cannot silently weaken a consumer's policy; prevents policy downgrade.",
+      "source_file": "docs/ObjectDNS_Technical_Whitepaper.pdf",
+      "source_location": "p.5",
+      "source_url": null
     },
     {
       "id": "docs_objectdns_technical_whitepaper_deployment_models",
@@ -792,8 +1010,8 @@
       "source_url": null
     },
     {
-      "id": "docs_objectdns_technical_whitepaper_the_update_framework",
-      "label": "The Update Framework (TUF)",
+      "id": "docs_objectdns_technical_whitepaper_v1_resolve_protocol",
+      "label": "POST /v1/resolve Protocol (proposed)",
       "_origin": "semantic",
       "author": "Aryan Vir",
       "captured_at": null,
@@ -801,9 +1019,9 @@
       "community_name": "ObjectDNS Technical White Paper v0.1",
       "contributor": null,
       "file_type": "concept",
-      "norm_label": "the update framework (tuf)",
+      "norm_label": "post /v1/resolve protocol (proposed)",
       "source_file": "docs/ObjectDNS_Technical_Whitepaper.pdf",
-      "source_location": "p.9",
+      "source_location": "p.6",
       "source_url": null
     },
     {
@@ -853,51 +1071,33 @@
       "source_url": null
     },
     {
-      "id": "docs_objectdns_technical_whitepaper_consumer_pinned_policy",
-      "label": "Consumer-Pinned Policy",
-      "_origin": "semantic",
-      "author": "Aryan Vir",
-      "captured_at": null,
-      "community": 1,
-      "community_name": "ObjectDNS Technical White Paper v0.1",
-      "contributor": null,
-      "file_type": "rationale",
-      "norm_label": "consumer-pinned policy",
-      "rationale": "The resource authority cannot silently weaken a consumer's policy; prevents policy downgrade.",
-      "source_file": "docs/ObjectDNS_Technical_Whitepaper.pdf",
-      "source_location": "p.5",
-      "source_url": null
-    },
-    {
-      "id": "docs_objectdns_technical_whitepaper_relocate_transition",
-      "label": "RELOCATE Transition",
+      "id": "docs_objectdns_technical_whitepaper_implementation_roadmap",
+      "label": "Implementation Roadmap (weeks 1-12)",
       "_origin": "semantic",
       "author": "Aryan Vir",
       "captured_at": null,
       "community": 10,
-      "community_name": "Registry",
+      "community_name": "Implementation Roadmap (weeks 1-12)",
       "contributor": null,
       "file_type": "concept",
-      "norm_label": "relocate transition",
-      "rationale": "Authorized binding change with matching digest.",
+      "norm_label": "implementation roadmap (weeks 1-12)",
       "source_file": "docs/ObjectDNS_Technical_Whitepaper.pdf",
-      "source_location": "p.5",
+      "source_location": "p.8",
       "source_url": null
     },
     {
-      "id": "docs_objectdns_technical_whitepaper_update_transition",
-      "label": "UPDATE Transition",
+      "id": "docs_objectdns_technical_whitepaper_minimum_viable_demo",
+      "label": "Minimum Viable Demonstration (register, resolve, migrate, verify)",
       "_origin": "semantic",
       "author": "Aryan Vir",
       "captured_at": null,
       "community": 10,
-      "community_name": "Registry",
+      "community_name": "Implementation Roadmap (weeks 1-12)",
       "contributor": null,
       "file_type": "concept",
-      "norm_label": "update transition",
-      "rationale": "Authorized mutation with new digest and policy checks.",
+      "norm_label": "minimum viable demonstration (register, resolve, migrate, verify)",
       "source_file": "docs/ObjectDNS_Technical_Whitepaper.pdf",
-      "source_location": "p.5",
+      "source_location": "p.8",
       "source_url": null
     },
     {
@@ -965,23 +1165,8 @@
       "source_url": null
     },
     {
-      "id": "docs_objectdns_technical_whitepaper_verifier",
-      "label": "Verifier and Policy Engine",
-      "_origin": "semantic",
-      "author": "Aryan Vir",
-      "captured_at": null,
-      "community": 11,
-      "community_name": "Weeks 3-4: Adapter interface, S3/MinIO, Azure, MIGRATE, policy checks",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "verifier and policy engine",
-      "source_file": "docs/ObjectDNS_Technical_Whitepaper.pdf",
-      "source_location": "p.4",
-      "source_url": null
-    },
-    {
-      "id": "docs_objectdns_technical_whitepaper_implementation_roadmap",
-      "label": "Implementation Roadmap (weeks 1-12)",
+      "id": "docs_objectdns_technical_whitepaper_relocate_transition",
+      "label": "RELOCATE Transition",
       "_origin": "semantic",
       "author": "Aryan Vir",
       "captured_at": null,
@@ -989,24 +1174,10 @@
       "community_name": "ObjectDNS Mindmap and Next Tasks",
       "contributor": null,
       "file_type": "concept",
-      "norm_label": "implementation roadmap (weeks 1-12)",
+      "norm_label": "relocate transition",
+      "rationale": "Authorized binding change with matching digest.",
       "source_file": "docs/ObjectDNS_Technical_Whitepaper.pdf",
-      "source_location": "p.8",
-      "source_url": null
-    },
-    {
-      "id": "docs_objectdns_technical_whitepaper_minimum_viable_demo",
-      "label": "Minimum Viable Demonstration (register, resolve, migrate, verify)",
-      "_origin": "semantic",
-      "author": "Aryan Vir",
-      "captured_at": null,
-      "community": 2,
-      "community_name": "ObjectDNS Mindmap and Next Tasks",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "minimum viable demonstration (register, resolve, migrate, verify)",
-      "source_file": "docs/ObjectDNS_Technical_Whitepaper.pdf",
-      "source_location": "p.8",
+      "source_location": "p.5",
       "source_url": null
     },
     {
@@ -1042,6 +1213,22 @@
       "source_url": null
     },
     {
+      "id": "docs_objectdns_technical_whitepaper_update_transition",
+      "label": "UPDATE Transition",
+      "_origin": "semantic",
+      "author": "Aryan Vir",
+      "captured_at": null,
+      "community": 2,
+      "community_name": "ObjectDNS Mindmap and Next Tasks",
+      "contributor": null,
+      "file_type": "concept",
+      "norm_label": "update transition",
+      "rationale": "Authorized mutation with new digest and policy checks.",
+      "source_file": "docs/ObjectDNS_Technical_Whitepaper.pdf",
+      "source_location": "p.5",
+      "source_url": null
+    },
+    {
       "id": "docs_objectdns_technical_whitepaper_verified_continuity",
       "label": "Verified Continuity",
       "_origin": "semantic",
@@ -1055,83 +1242,6 @@
       "rationale": "Continuity is not byte equality but a verified relationship between generations under an explicit policy; arbitrary mutable resources cannot be proven semantically identical.",
       "source_file": "docs/ObjectDNS_Technical_Whitepaper.pdf",
       "source_location": "p.5",
-      "source_url": null
-    },
-    {
-      "id": "docs_objectdns_technical_whitepaper_ed25519",
-      "label": "Ed25519 Signatures",
-      "_origin": "semantic",
-      "author": "Aryan Vir",
-      "captured_at": null,
-      "community": 3,
-      "community_name": "core.py",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "ed25519 signatures",
-      "source_file": "docs/ObjectDNS_Technical_Whitepaper.pdf",
-      "source_location": "p.4",
-      "source_url": null
-    },
-    {
-      "id": "docs_objectdns_technical_whitepaper_registry",
-      "label": "Registry",
-      "_origin": "semantic",
-      "author": "Aryan Vir",
-      "captured_at": null,
-      "community": 3,
-      "community_name": "core.py",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "registry",
-      "source_file": "docs/ObjectDNS_Technical_Whitepaper.pdf",
-      "source_location": "p.4",
-      "source_url": null
-    },
-    {
-      "id": "docs_objectdns_technical_whitepaper_resolver",
-      "label": "Resolver",
-      "_origin": "semantic",
-      "author": "Aryan Vir",
-      "captured_at": null,
-      "community": 3,
-      "community_name": "core.py",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "resolver",
-      "rationale": "Resolver status is advisory unless independently validated or explicitly trusted.",
-      "source_file": "docs/ObjectDNS_Technical_Whitepaper.pdf",
-      "source_location": "p.4",
-      "source_url": null
-    },
-    {
-      "id": "docs_objectdns_technical_whitepaper_rfc_8785",
-      "label": "RFC 8785 Canonical JSON",
-      "_origin": "semantic",
-      "author": "Aryan Vir",
-      "captured_at": null,
-      "community": 3,
-      "community_name": "core.py",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "rfc 8785 canonical json",
-      "source_file": "docs/ObjectDNS_Technical_Whitepaper.pdf",
-      "source_location": "p.4",
-      "source_url": null
-    },
-    {
-      "id": "docs_objectdns_technical_whitepaper_signed_manifest",
-      "label": "Signed Manifest",
-      "_origin": "semantic",
-      "author": "Aryan Vir",
-      "captured_at": null,
-      "community": 3,
-      "community_name": "core.py",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "signed manifest",
-      "rationale": "Proposed: deterministic serialization, established signatures, explicit trust anchors; wire format not finalized.",
-      "source_file": "docs/ObjectDNS_Technical_Whitepaper.pdf",
-      "source_location": "p.4",
       "source_url": null
     },
     {
@@ -1164,21 +1274,6 @@
       "rationale": "Name substitution, registry compromise, forged transitions, rollback, policy downgrade, races, key compromise, outage.",
       "source_file": "docs/ObjectDNS_Technical_Whitepaper.pdf",
       "source_location": "p.7",
-      "source_url": null
-    },
-    {
-      "id": "docs_objectdns_technical_whitepaper_v1_resolve_protocol",
-      "label": "POST /v1/resolve Protocol (proposed)",
-      "_origin": "semantic",
-      "author": "Aryan Vir",
-      "captured_at": null,
-      "community": 4,
-      "community_name": "Week 1 Protocol, Trust Model and Limitations",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "post /v1/resolve protocol (proposed)",
-      "source_file": "docs/ObjectDNS_Technical_Whitepaper.pdf",
-      "source_location": "p.6",
       "source_url": null
     },
     {
@@ -1261,6 +1356,21 @@
       "source_url": null
     },
     {
+      "id": "docs_mindmap_weeks_5_12_hardening",
+      "label": "Weeks 5-12: attack tests, benchmarks, daemon, second SDK, conformance, caching",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 10,
+      "community_name": "Implementation Roadmap (weeks 1-12)",
+      "contributor": null,
+      "file_type": "concept",
+      "norm_label": "weeks 5-12: attack tests, benchmarks, daemon, second sdk, conformance, caching",
+      "source_file": "docs/mindmap.md",
+      "source_location": null,
+      "source_url": null
+    },
+    {
       "id": "docs_mindmap_weeks_3_4_adapters",
       "label": "Weeks 3-4: Adapter interface, S3/MinIO, Azure, MIGRATE, policy checks",
       "_origin": "semantic",
@@ -1273,36 +1383,6 @@
       "norm_label": "weeks 3-4: adapter interface, s3/minio, azure, migrate, policy checks",
       "source_file": "docs/mindmap.md",
       "source_location": null,
-      "source_url": null
-    },
-    {
-      "id": "docs_mindmap_week1_build",
-      "label": "Built in Week 1 (local files only)",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 12,
-      "community_name": "serve",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "built in week 1 (local files only)",
-      "source_file": "docs/mindmap.md",
-      "source_location": null,
-      "source_url": null
-    },
-    {
-      "id": "readme_objectdns_cli",
-      "label": "objectdns CLI",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 12,
-      "community_name": "serve",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "objectdns cli",
-      "source_file": "README.md",
-      "source_location": "Use it",
       "source_url": null
     },
     {
@@ -1322,8 +1402,8 @@
       "source_url": null
     },
     {
-      "id": "docs_mindmap_weeks_5_12_hardening",
-      "label": "Weeks 5-12: attack tests, benchmarks, daemon, second SDK, conformance, caching",
+      "id": "docs_mindmap_open_decisions",
+      "label": "Open Decisions: freshness, key rotation, revocation, licence",
       "_origin": "semantic",
       "author": null,
       "captured_at": null,
@@ -1331,9 +1411,25 @@
       "community_name": "ObjectDNS Mindmap and Next Tasks",
       "contributor": null,
       "file_type": "concept",
-      "norm_label": "weeks 5-12: attack tests, benchmarks, daemon, second sdk, conformance, caching",
+      "norm_label": "open decisions: freshness, key rotation, revocation, licence",
       "source_file": "docs/mindmap.md",
-      "source_location": null,
+      "source_location": "Next tasks",
+      "source_url": null
+    },
+    {
+      "id": "docs_week1_limitations",
+      "label": "Week 1 Limitations",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 2,
+      "community_name": "ObjectDNS Mindmap and Next Tasks",
+      "contributor": null,
+      "file_type": "concept",
+      "norm_label": "week 1 limitations",
+      "rationale": "No first-time freshness, key rotation, revocation, federation, transparency, size limits or DoS protection; compromised authority can authorize malicious content; signed paths may point at sensitive local files.",
+      "source_file": "docs/week1.md",
+      "source_location": "Limitations",
       "source_url": null
     },
     {
@@ -1368,37 +1464,6 @@
       "source_url": null
     },
     {
-      "id": "docs_mindmap_open_decisions",
-      "label": "Open Decisions: freshness, key rotation, revocation, licence",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 4,
-      "community_name": "Week 1 Protocol, Trust Model and Limitations",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "open decisions: freshness, key rotation, revocation, licence",
-      "source_file": "docs/mindmap.md",
-      "source_location": "Next tasks",
-      "source_url": null
-    },
-    {
-      "id": "docs_week1_get_resolve_protocol",
-      "label": "GET /resolve Signed History",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 4,
-      "community_name": "Week 1 Protocol, Trust Model and Limitations",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "get /resolve signed history",
-      "rationale": "Returns the whole ordered signed history so the client validates it itself; resolver holds no signing key.",
-      "source_file": "docs/week1.md",
-      "source_location": "Protocol and trust",
-      "source_url": null
-    },
-    {
       "id": "docs_week1_hash_chained_history",
       "label": "Hash-Chained Manifest History",
       "_origin": "semantic",
@@ -1427,22 +1492,6 @@
       "norm_label": "optional json schema validation",
       "source_file": "docs/week1.md",
       "source_location": "Protocol and trust",
-      "source_url": null
-    },
-    {
-      "id": "docs_week1_limitations",
-      "label": "Week 1 Limitations",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 4,
-      "community_name": "Week 1 Protocol, Trust Model and Limitations",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "week 1 limitations",
-      "rationale": "No first-time freshness, key rotation, revocation, federation, transparency, size limits or DoS protection; compromised authority can authorize malicious content; signed paths may point at sensitive local files.",
-      "source_file": "docs/week1.md",
-      "source_location": "Limitations",
       "source_url": null
     },
     {
@@ -1539,6 +1588,52 @@
       "source_file": "README.md",
       "source_location": null,
       "source_url": null
+    },
+    {
+      "id": "docs_mindmap_week1_build",
+      "label": "Built in Week 1 (local files only)",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 9,
+      "community_name": "Client",
+      "contributor": null,
+      "file_type": "concept",
+      "norm_label": "built in week 1 (local files only)",
+      "source_file": "docs/mindmap.md",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "docs_week1_get_resolve_protocol",
+      "label": "GET /resolve Signed History",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 9,
+      "community_name": "Client",
+      "contributor": null,
+      "file_type": "concept",
+      "norm_label": "get /resolve signed history",
+      "rationale": "Returns the whole ordered signed history so the client validates it itself; resolver holds no signing key.",
+      "source_file": "docs/week1.md",
+      "source_location": "Protocol and trust",
+      "source_url": null
+    },
+    {
+      "id": "readme_objectdns_cli",
+      "label": "objectdns CLI",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 9,
+      "community_name": "Client",
+      "contributor": null,
+      "file_type": "concept",
+      "norm_label": "objectdns cli",
+      "source_file": "README.md",
+      "source_location": "Use it",
+      "source_url": null
     }
   ],
   "links": [
@@ -1587,7 +1682,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/objectdns/cli.py",
-      "source_location": "L138",
+      "source_location": "L147",
       "weight": 1.0
     },
     {
@@ -1599,7 +1694,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/objectdns/cli.py",
-      "source_location": "L142",
+      "source_location": "L151",
       "weight": 1.0
     },
     {
@@ -1611,7 +1706,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/objectdns/cli.py",
-      "source_location": "L144",
+      "source_location": "L153",
       "weight": 1.0
     },
     {
@@ -1623,7 +1718,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/objectdns/cli.py",
-      "source_location": "L146",
+      "source_location": "L155",
       "weight": 1.0
     },
     {
@@ -1635,7 +1730,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/objectdns/cli.py",
-      "source_location": "L149",
+      "source_location": "L158",
       "weight": 1.0
     },
     {
@@ -1707,7 +1802,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/objectdns/core.py",
-      "source_location": "L33",
+      "source_location": "L41",
       "weight": 1.0
     },
     {
@@ -1719,7 +1814,19 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/objectdns/core.py",
-      "source_location": "L35",
+      "source_location": "L43",
+      "weight": 1.0
+    },
+    {
+      "source": "src_objectdns_core_client_open",
+      "target": "valueerror",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/objectdns/core.py",
+      "source_location": "L44",
       "weight": 1.0
     },
     {
@@ -1731,7 +1838,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/objectdns/core.py",
-      "source_location": "L39",
+      "source_location": "L47",
       "weight": 1.0
     },
     {
@@ -1743,7 +1850,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/objectdns/core.py",
-      "source_location": "L40",
+      "source_location": "L48",
       "weight": 1.0
     },
     {
@@ -1755,7 +1862,43 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/objectdns/core.py",
-      "source_location": "L40",
+      "source_location": "L48",
+      "weight": 1.0
+    },
+    {
+      "source": "src_objectdns_core_client_open",
+      "target": "src_objectdns_core_retired",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/objectdns/core.py",
+      "source_location": "L67",
+      "weight": 1.0
+    },
+    {
+      "source": "src_objectdns_core_registry_publish",
+      "target": "valueerror",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/objectdns/core.py",
+      "source_location": "L22",
+      "weight": 1.0
+    },
+    {
+      "source": "src_objectdns_core_registry_publish",
+      "target": "src_objectdns_core_digest",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/objectdns/core.py",
+      "source_location": "L26",
       "weight": 1.0
     },
     {
@@ -1767,19 +1910,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/objectdns/core.py",
-      "source_location": "L20",
-      "weight": 1.0
-    },
-    {
-      "source": "src_objectdns_core_registry_publish",
-      "target": "src_objectdns_core_digest",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "src/objectdns/core.py",
-      "source_location": "L23",
+      "source_location": "L28",
       "weight": 1.0
     },
     {
@@ -1791,7 +1922,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/objectdns/core.py",
-      "source_location": "L25",
+      "source_location": "L33",
       "weight": 1.0
     },
     {
@@ -1803,7 +1934,19 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/objectdns/core.py",
-      "source_location": "L26",
+      "source_location": "L34",
+      "weight": 1.0
+    },
+    {
+      "source": "src_objectdns_core_retired_init",
+      "target": "src_objectdns_core_client_init",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/objectdns/core.py",
+      "source_location": "L15",
       "weight": 1.0
     },
     {
@@ -1839,7 +1982,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/test_continuity.py",
-      "source_location": "L96",
+      "source_location": "L123",
       "weight": 1.0
     },
     {
@@ -1851,7 +1994,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/test_continuity.py",
-      "source_location": "L87",
+      "source_location": "L114",
       "weight": 1.0
     },
     {
@@ -1863,7 +2006,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/test_continuity.py",
-      "source_location": "L135",
+      "source_location": "L175",
       "weight": 1.0
     },
     {
@@ -1875,7 +2018,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/test_continuity.py",
-      "source_location": "L137",
+      "source_location": "L177",
       "weight": 1.0
     },
     {
@@ -1887,59 +2030,11 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/test_continuity.py",
-      "source_location": "L141",
+      "source_location": "L181",
       "weight": 1.0
     },
     {
       "source": "tests_test_continuity_cli_test_resolve_shows_the_latest_binding",
-      "target": "tests_test_continuity_cli_register",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "tests/test_continuity.py",
-      "source_location": "L100",
-      "weight": 1.0
-    },
-    {
-      "source": "tests_test_continuity_cli_test_resolve_shows_the_latest_binding",
-      "target": "tests_test_continuity_cli_run_cli",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "tests/test_continuity.py",
-      "source_location": "L101",
-      "weight": 1.0
-    },
-    {
-      "source": "tests_test_continuity_cli_test_verify_rejects_a_foreign_signature",
-      "target": "tests_test_continuity_cli_register",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "tests/test_continuity.py",
-      "source_location": "L118",
-      "weight": 1.0
-    },
-    {
-      "source": "tests_test_continuity_cli_test_verify_rejects_a_foreign_signature",
-      "target": "tests_test_continuity_cli_verify",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "tests/test_continuity.py",
-      "source_location": "L122",
-      "weight": 1.0
-    },
-    {
-      "source": "tests_test_continuity_cli_test_verify_rejects_a_reassigned_alias",
       "target": "tests_test_continuity_cli_register",
       "relation": "calls",
       "_origin": "ast",
@@ -1951,6 +2046,90 @@
       "weight": 1.0
     },
     {
+      "source": "tests_test_continuity_cli_test_resolve_shows_the_latest_binding",
+      "target": "tests_test_continuity_cli_run_cli",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "tests/test_continuity.py",
+      "source_location": "L128",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_test_continuity_cli_test_retire_and_restore_commands",
+      "target": "tests_test_continuity_cli_register",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "tests/test_continuity.py",
+      "source_location": "L162",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_test_continuity_cli_test_retire_and_restore_commands",
+      "target": "tests_test_continuity_cli_run_cli",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "tests/test_continuity.py",
+      "source_location": "L163",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_test_continuity_cli_test_retire_and_restore_commands",
+      "target": "tests_test_continuity_cli_verify",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "tests/test_continuity.py",
+      "source_location": "L165",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_test_continuity_cli_test_verify_rejects_a_foreign_signature",
+      "target": "tests_test_continuity_cli_register",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "tests/test_continuity.py",
+      "source_location": "L145",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_test_continuity_cli_test_verify_rejects_a_foreign_signature",
+      "target": "tests_test_continuity_cli_verify",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "tests/test_continuity.py",
+      "source_location": "L149",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_test_continuity_cli_test_verify_rejects_a_reassigned_alias",
+      "target": "tests_test_continuity_cli_register",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "tests/test_continuity.py",
+      "source_location": "L154",
+      "weight": 1.0
+    },
+    {
       "source": "tests_test_continuity_cli_test_verify_rejects_a_reassigned_alias",
       "target": "tests_test_continuity_cli_verify",
       "relation": "calls",
@@ -1959,7 +2138,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/test_continuity.py",
-      "source_location": "L128",
+      "source_location": "L155",
       "weight": 1.0
     },
     {
@@ -1971,7 +2150,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/test_continuity.py",
-      "source_location": "L130",
+      "source_location": "L157",
       "weight": 1.0
     },
     {
@@ -1983,7 +2162,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/test_continuity.py",
-      "source_location": "L106",
+      "source_location": "L133",
       "weight": 1.0
     },
     {
@@ -1995,7 +2174,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/test_continuity.py",
-      "source_location": "L108",
+      "source_location": "L135",
       "weight": 1.0
     },
     {
@@ -2007,7 +2186,19 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/test_continuity.py",
-      "source_location": "L91",
+      "source_location": "L118",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_test_continuity_continuity_test_dropping_a_retirement_is_a_rollback",
+      "target": "tests_test_continuity_continuity_read",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "tests/test_continuity.py",
+      "source_location": "L92",
       "weight": 1.0
     },
     {
@@ -2019,7 +2210,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "tests/test_continuity.py",
-      "source_location": "L74",
+      "source_location": "L101",
       "weight": 1.0
     },
     {
@@ -2032,6 +2223,18 @@
       "context": "call",
       "source_file": "tests/test_continuity.py",
       "source_location": "L47",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_test_continuity_continuity_test_retire_then_restore",
+      "target": "tests_test_continuity_continuity_read",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "tests/test_continuity.py",
+      "source_location": "L74",
       "weight": 1.0
     },
     {
@@ -2120,6 +2323,18 @@
     },
     {
       "source": "src_objectdns_cli",
+      "target": "src_objectdns_core_retired",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/objectdns/cli.py",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "src_objectdns_cli",
       "target": "src_objectdns_core_serve",
       "relation": "imports",
       "_origin": "ast",
@@ -2145,6 +2360,18 @@
     {
       "source": "src_objectdns_init",
       "target": "src_objectdns_core_registry",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/objectdns/__init__.py",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_objectdns_init",
+      "target": "src_objectdns_core_retired",
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -2233,7 +2460,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/objectdns/cli.py",
-      "source_location": "L112",
+      "source_location": "L116",
       "weight": 1.0
     },
     {
@@ -2326,7 +2553,7 @@
     },
     {
       "source": "src_objectdns_core",
-      "target": "src_objectdns_core_registry",
+      "target": "src_objectdns_core_retired",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -2337,13 +2564,24 @@
     },
     {
       "source": "src_objectdns_core",
+      "target": "src_objectdns_core_registry",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/objectdns/core.py",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "src_objectdns_core",
       "target": "src_objectdns_core_fetch_history",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/objectdns/core.py",
-      "source_location": "L27",
+      "source_location": "L35",
       "weight": 1.0
     },
     {
@@ -2354,7 +2592,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/objectdns/core.py",
-      "source_location": "L29",
+      "source_location": "L37",
       "weight": 1.0
     },
     {
@@ -2365,7 +2603,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/objectdns/core.py",
-      "source_location": "L53",
+      "source_location": "L69",
       "weight": 1.0
     },
     {
@@ -2392,6 +2630,17 @@
     },
     {
       "source": "tests_test_continuity",
+      "target": "tests_test_continuity_cli",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "tests/test_continuity.py",
+      "source_location": "L104",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_test_continuity",
       "target": "tests_test_continuity_continuity",
       "relation": "contains",
       "_origin": "ast",
@@ -2399,17 +2648,6 @@
       "confidence_score": 1.0,
       "source_file": "tests/test_continuity.py",
       "source_location": "L20",
-      "weight": 1.0
-    },
-    {
-      "source": "tests_test_continuity",
-      "target": "tests_test_continuity_cli",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "tests/test_continuity.py",
-      "source_location": "L77",
       "weight": 1.0
     },
     {
@@ -2421,6 +2659,17 @@
       "confidence_score": 1.0,
       "source_file": "src/objectdns/cli.py",
       "source_location": "L34",
+      "weight": 1.0
+    },
+    {
+      "source": "src_objectdns_core_retired",
+      "target": "valueerror",
+      "relation": "inherits",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/objectdns/core.py",
+      "source_location": "L12",
       "weight": 1.0
     },
     {
@@ -2453,7 +2702,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/objectdns/core.py",
-      "source_location": "L30",
+      "source_location": "L38",
       "weight": 1.0
     },
     {
@@ -2464,7 +2713,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/objectdns/core.py",
-      "source_location": "L32",
+      "source_location": "L40",
       "weight": 1.0
     },
     {
@@ -2475,7 +2724,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/objectdns/core.py",
-      "source_location": "L34",
+      "source_location": "L42",
       "weight": 1.0
     },
     {
@@ -2486,7 +2735,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/objectdns/core.py",
-      "source_location": "L13",
+      "source_location": "L17",
       "weight": 1.0
     },
     {
@@ -2497,7 +2746,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/objectdns/core.py",
-      "source_location": "L15",
+      "source_location": "L19",
       "weight": 1.0
     },
     {
@@ -2508,62 +2757,18 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/objectdns/core.py",
-      "source_location": "L17",
+      "source_location": "L21",
       "weight": 1.0
     },
     {
-      "source": "tests_test_continuity_cli",
-      "target": "tests_test_continuity_cli_test_verify_verdicts",
+      "source": "src_objectdns_core_retired",
+      "target": "src_objectdns_core_retired_init",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "tests/test_continuity.py",
-      "source_location": "L105",
-      "weight": 1.0
-    },
-    {
-      "source": "tests_test_continuity_cli",
-      "target": "tests_test_continuity_cli_test_verify_rejects_a_foreign_signature",
-      "relation": "method",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "tests/test_continuity.py",
-      "source_location": "L117",
-      "weight": 1.0
-    },
-    {
-      "source": "tests_test_continuity_cli",
-      "target": "tests_test_continuity_cli_test_verify_rejects_a_reassigned_alias",
-      "relation": "method",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "tests/test_continuity.py",
-      "source_location": "L126",
-      "weight": 1.0
-    },
-    {
-      "source": "tests_test_continuity_cli",
-      "target": "tests_test_continuity_cli_test_failed_verify_pins_nothing",
-      "relation": "method",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "tests/test_continuity.py",
-      "source_location": "L134",
-      "weight": 1.0
-    },
-    {
-      "source": "tests_test_continuity_cli",
-      "target": "tests_test_continuity_cli_test_init_never_overwrites_a_key",
-      "relation": "method",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "tests/test_continuity.py",
-      "source_location": "L140",
+      "source_file": "src/objectdns/core.py",
+      "source_location": "L14",
       "weight": 1.0
     },
     {
@@ -2574,7 +2779,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/test_continuity.py",
-      "source_location": "L78",
+      "source_location": "L105",
       "weight": 1.0
     },
     {
@@ -2585,7 +2790,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/test_continuity.py",
-      "source_location": "L83",
+      "source_location": "L110",
       "weight": 1.0
     },
     {
@@ -2596,7 +2801,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/test_continuity.py",
-      "source_location": "L90",
+      "source_location": "L117",
       "weight": 1.0
     },
     {
@@ -2607,7 +2812,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/test_continuity.py",
-      "source_location": "L93",
+      "source_location": "L120",
       "weight": 1.0
     },
     {
@@ -2618,7 +2823,73 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/test_continuity.py",
-      "source_location": "L99",
+      "source_location": "L126",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_test_continuity_cli",
+      "target": "tests_test_continuity_cli_test_verify_verdicts",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "tests/test_continuity.py",
+      "source_location": "L132",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_test_continuity_cli",
+      "target": "tests_test_continuity_cli_test_verify_rejects_a_foreign_signature",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "tests/test_continuity.py",
+      "source_location": "L144",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_test_continuity_cli",
+      "target": "tests_test_continuity_cli_test_verify_rejects_a_reassigned_alias",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "tests/test_continuity.py",
+      "source_location": "L153",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_test_continuity_cli",
+      "target": "tests_test_continuity_cli_test_retire_and_restore_commands",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "tests/test_continuity.py",
+      "source_location": "L161",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_test_continuity_cli",
+      "target": "tests_test_continuity_cli_test_failed_verify_pins_nothing",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "tests/test_continuity.py",
+      "source_location": "L174",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_test_continuity_cli",
+      "target": "tests_test_continuity_cli_test_init_never_overwrites_a_key",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "tests/test_continuity.py",
+      "source_location": "L180",
       "weight": 1.0
     },
     {
@@ -2689,13 +2960,46 @@
     },
     {
       "source": "tests_test_continuity_continuity",
-      "target": "tests_test_continuity_continuity_test_publish_by_id_keeps_the_alias",
+      "target": "tests_test_continuity_continuity_test_retire_then_restore",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/test_continuity.py",
       "source_location": "L71",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_test_continuity_continuity",
+      "target": "tests_test_continuity_continuity_test_only_restore_follows_retire",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "tests/test_continuity.py",
+      "source_location": "L79",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_test_continuity_continuity",
+      "target": "tests_test_continuity_continuity_test_dropping_a_retirement_is_a_rollback",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "tests/test_continuity.py",
+      "source_location": "L89",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_test_continuity_continuity",
+      "target": "tests_test_continuity_continuity_test_publish_by_id_keeps_the_alias",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "tests/test_continuity.py",
+      "source_location": "L98",
       "weight": 1.0
     },
     {
@@ -2732,6 +3036,17 @@
       "weight": 1.0
     },
     {
+      "source": "src_objectdns_core_rationale_13",
+      "target": "src_objectdns_core_retired",
+      "relation": "rationale_for",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/objectdns/core.py",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
       "source": "src_objectdns_init_rationale_1",
       "target": "src_objectdns_init",
       "relation": "rationale_for",
@@ -2752,6 +3067,30 @@
       "context": "call",
       "source_file": "examples/demo.py",
       "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "src_objectdns_cli_resolve",
+      "target": "valueerror",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "source_file": "src/objectdns/cli.py",
+      "source_location": "L56",
+      "weight": 1.0
+    },
+    {
+      "source": "src_objectdns_cli_verify",
+      "target": "valueerror",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "source_file": "src/objectdns/cli.py",
+      "source_location": "L70",
       "weight": 1.0
     },
     {
@@ -2810,6 +3149,17 @@
       "confidence_score": 0.95,
       "source_file": "examples/demo.py",
       "source_location": "L7",
+      "weight": 0.8
+    },
+    {
+      "source": "src_objectdns_cli_verify",
+      "target": "src_objectdns_core_retired",
+      "relation": "uses",
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "src/objectdns/cli.py",
+      "source_location": "L88",
       "weight": 0.8
     },
     {
@@ -4080,5 +4430,5 @@
       "source_file": "docs/ObjectDNS_Technical_Whitepaper.pdf"
     }
   ],
-  "built_at_commit": "949ed5b399b704ddadf6a9f9663a65763f713caa"
+  "built_at_commit": "7c2c3c7aeb986c7dba599c3c1440db54444df70f"
 }

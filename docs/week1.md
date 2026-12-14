@@ -2,7 +2,7 @@
 
 ## Protocol and trust
 
-GET /resolve?ref= returns the ordered signed manifest history. Each record signs deterministic Python JSON encoding of the manifest with Ed25519; the previous field hashes the previous complete signed record. Clients pin an authority public key and logical ID, validate history and transition types, compare a local checkpoint, read the exact file bytes, check SHA-256 and optionally validate JSON schema before returning an in-memory stream. Relocation preserves bytes; updates require authority signature but do not prove semantic correctness. The resolver holds no signing key during normal operation. SQLite stores the registry. Aliases are not trust anchors.
+GET /resolve?ref= returns the ordered signed manifest history. Each record signs deterministic Python JSON encoding of the manifest with Ed25519; the previous field hashes the previous complete signed record. Clients pin an authority public key and logical ID, validate history and transition types, compare a local checkpoint, read the exact file bytes, check SHA-256 and optionally validate JSON schema before returning an in-memory stream. Relocation preserves bytes; updates require authority signature but do not prove semantic correctness. A retirement signs away the active binding (no location or digest); only an explicit restore may follow it, and the name is never registered again. Restore is signed by the same authority key; there is no separate recovery key. The resolver holds no signing key during normal operation. SQLite stores the registry. Aliases are not trust anchors.
 
 ## Limitations
 

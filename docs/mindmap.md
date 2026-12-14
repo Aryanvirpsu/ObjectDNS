@@ -16,6 +16,7 @@ mindmap
       Verifying client
       CLI init serve register relocate update
       CLI resolve and verify
+      Retire and restore
       Local files only
     Weeks 3-4
       Adapter interface
@@ -38,7 +39,8 @@ mindmap
 Closing gaps against weeks 1-2 and the whitepaper's demo:
 
 - [x] `objectdns resolve` and `objectdns verify` commands
-- [ ] `RETIRE` and `RESTORE` transitions and the `RETIRED` result (the other three verdicts are CLI only)
+- [x] `RETIRE` and `RESTORE` transitions; all four verdicts in the CLI
+- [ ] The four verdicts as SDK return values (the SDK raises exceptions today)
 - [ ] Resolve by permanent ID without needing the alias; an `objectdns.open()` convenience call
 - [ ] Canonical JSON per RFC 8785, so a second SDK can verify signatures
 
