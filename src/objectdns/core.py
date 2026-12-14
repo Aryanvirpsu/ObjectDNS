@@ -1,0 +1,58 @@
+import base64, hashlib, io, json, sqlite3, uuid, urllib.request, urllib.parse
+from pathlib import Path
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
+from cryptography.hazmat.primitives import serialization
+import jsonschema
+
+def canonical(x): return json.dumps(x,sort_keys=True,separators=(',',':'),ensure_ascii=True).encode()
+def digest(x): return hashlib.sha256(x).hexdigest()
+def sign(key,m): return {'manifest':m,'signature':base64.b64encode(key.sign(canonical(m))).decode()}
+def verify(pub,r): pub.verify(base64.b64decode(r['signature']),canonical(r['manifest']))
+class Registry:
+ def __init__(self,db):
+  self.db=sqlite3.connect(db); self.db.execute('create table if not exists records(id text, generation integer, alias text, record text, primary key(id,generation))'); self.db.commit()
+ def history(self,ref):
+  return [json.loads(r[0]) for r in self.db.execute('select record from records where id=? or alias=? order by generation',(ref,ref))]
+ def publish(self,key,alias,path,kind='REGISTER'):
+  path=Path(path).resolve(); data=path.read_bytes()
+  with self.db:
+   self.db.execute('begin immediate'); h=self.history(alias)
+   if bool(h)==(kind=='REGISTER'): raise ValueError('invalid registration/transition')
+   prev=h[-1] if h else None
+   if prev and kind=='RELOCATE' and digest(data)!=prev['manifest']['sha256']: raise ValueError('relocation must preserve bytes')
+   if kind not in ('REGISTER','RELOCATE','UPDATE'): raise ValueError('unsupported transition')
+   m=dict(protocol='objectdns/0.1',id=prev['manifest']['id'] if prev else 'obj:'+str(uuid.uuid4()),alias=prev['manifest']['alias'] if prev else alias,generation=len(h)+1,transition=kind,location=str(path),sha256=digest(data),previous=digest(canonical(prev)) if prev else None)
+   r=sign(key,m); self.db.execute('insert into records values(?,?,?,?)',(m['id'],m['generation'],m['alias'],json.dumps(r))); return r
+class Client:
+ def __init__(self,url,public_key,checkpoint):
+  self.url=url; self.pub=Ed25519PublicKey.from_public_bytes(Path(public_key).read_bytes()); self.checkpoint=Path(checkpoint)
+ def open(self,ref,*,expected_id,schema=None):
+  with urllib.request.urlopen(self.url+'/resolve?'+urllib.parse.urlencode({'ref':ref}),timeout=5) as response: h=json.load(response)
+  if not h: raise ValueError('unknown resource')
+  prev=None
+  for i,r in enumerate(h,1):
+   verify(self.pub,r); m=r['manifest']
+   if m['protocol']!='objectdns/0.1' or m['id']!=expected_id or m['generation']!=i or m['previous']!=(digest(canonical(prev)) if prev else None): raise ValueError('invalid history')
+   if (i==1 and m['transition']!='REGISTER') or (i>1 and m['transition'] not in ('UPDATE','RELOCATE')): raise ValueError('invalid transition')
+   if i>1 and m['transition']=='RELOCATE' and m['sha256']!=prev['manifest']['sha256']: raise ValueError('invalid relocation')
+   prev=r
+  # Single-client checkpoint; production requires transactional durable storage.
+  checkpoints=json.loads(self.checkpoint.read_text()) if self.checkpoint.exists() else {}
+  old=checkpoints.get(expected_id)
+  if old and (len(h)<old['generation'] or digest(canonical(h[old['generation']-1]))!=old['hash']): raise ValueError('rollback or fork')
+  data=Path(m['location']).read_bytes()
+  if digest(data)!=m['sha256']: raise ValueError('resource integrity failed')
+  if schema is not None: jsonschema.validate(json.loads(data),schema)
+  checkpoints[expected_id]={'generation':len(h),'hash':digest(canonical(h[-1]))}; self.checkpoint.write_text(json.dumps(checkpoints))
+  return io.BytesIO(data)
+def serve(db,port):
+ class Handler(BaseHTTPRequestHandler):
+  def do_GET(self):
+   u=urllib.parse.urlparse(self.path)
+   if u.path!='/resolve': self.send_error(404); return
+   ref=urllib.parse.parse_qs(u.query).get('ref',[''])[0]; reg=Registry(db)
+   try: data=canonical(reg.history(ref))
+   finally: reg.db.close()
+   self.send_response(200); self.send_header('Content-Type','application/json'); self.end_headers(); self.wfile.write(data)
+ return ThreadingHTTPServer(('127.0.0.1',port),Handler)

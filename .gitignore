@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.egg-info/
+build/
+dist/
+*.db
+*.pem
+*.key
+checkpoint.json
+*.key.pub
+
+# original week 1 drop-in, now ported into src/
+objectdns-week1/
+objectdns-week1.zip
+
+graphify-out/cache/
+graphify-out/.graphify_*
+graphify-out/cost.json
+graphify-out/manifest.json
